@@ -1,15 +1,22 @@
 # ---------------------------------
-# 1. Get API Key
-# API_KEY = 'YOUR_API_KEY'
+# 1. Get an API key and put it in a .env file as API_KEY=...
 
 # 2. Install openai
-# pip install openai
+# pip install openai python-dotenv
 # ---------------------------------
 
 # ---------------------------------
 from openai import OpenAI
+from dotenv import load_dotenv
+import os
 
-client = OpenAI(api_key="YOUR_API_KEY")
+load_dotenv()
+
+api_key = os.getenv("API_KEY")
+if not api_key:
+    raise SystemExit("API_KEY is not set. Add it to your .env file.")
+
+client = OpenAI(api_key=api_key)
 
 response = client.chat.completions.create(
     model="gpt-3.5-turbo",
